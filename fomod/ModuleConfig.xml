@@ -1,0 +1,271 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>BuyNotTalk</moduleName>
+  <requiredInstallFiles>
+    <file source="BuyNotTalk.esm" destination="BuyNotTalk.esm" />
+    <file source="Scripts\BNT001_MatiasPlayerAliasScript.pex" destination="Scripts\BNT001_MatiasPlayerAliasScript.pex" />
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="New Atlantis">
+      <optionalFileGroups order="Explicit">
+        <group name="Merchants" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Anya Griffon — Centaurian Arsenal">
+              <description>Skip the introductory dialogue and use the existing trade option.</description>
+              <conditionFlags>
+                <flag name="BNT_Anya">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Cornelius Townard — Outland">
+              <description>Skip the introductory dialogue and use the existing trade option.</description>
+              <conditionFlags>
+                <flag name="BNT_Cornelius">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Warner Connell — Enhance!">
+              <description>Skip the introductory dialogue and use the existing Enhance service option.</description>
+              <conditionFlags>
+                <flag name="BNT_Warner">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Wen Tseng — UC Distribution">
+              <description>Skip the introduction and use the existing Buy option.</description>
+              <files>
+                <file source="Wen\BuyNotTalk-Wen.esm" destination="BuyNotTalk-Wen.esm" />
+              </files>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Neon">
+      <optionalFileGroups order="Explicit">
+        <group name="Merchants" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Matias Durant — Kore Kinetics">
+              <description>Skip the introductory dialogue and use the existing trade option.</description>
+              <conditionFlags>
+                <flag name="BNT_Matias">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Kolman Lang — Trade Authority">
+              <description>Skip the introductory dialogue and use the existing trade option.</description>
+              <conditionFlags>
+                <flag name="BNT_Kolman">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Boone Morgan — Astral Lounge">
+              <description>Skip the introductory dialogue and use the existing trade option.</description>
+              <conditionFlags>
+                <flag name="BNT_Boone">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Tevin Anastas — The Emporium">
+              <description>Skip the introductory dialogue and use the existing trade option.</description>
+              <conditionFlags>
+                <flag name="BNT_Tevin">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Frank Renick — Neon Tactical">
+              <description>Skip the introductory dialogue and use the existing trade option.</description>
+              <conditionFlags>
+                <flag name="BNT_Frank">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="HopeTown">
+      <optionalFileGroups order="Explicit">
+        <group name="Merchants" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Carlos Shenton — Best Defense">
+              <description>Skip the introduction and use the existing barter option.</description>
+              <conditionFlags>
+                <flag name="BNT_Carlos">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+  <conditionalFileInstalls>
+    <patterns>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Matias" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Matias.pex" destination="Scripts\BNT007_Config_Matias.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Matias" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Matias.pex" destination="Scripts\BNT007_Config_Matias.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Kolman" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Kolman.pex" destination="Scripts\BNT007_Config_Kolman.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Kolman" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Kolman.pex" destination="Scripts\BNT007_Config_Kolman.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Boone" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Boone.pex" destination="Scripts\BNT007_Config_Boone.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Boone" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Boone.pex" destination="Scripts\BNT007_Config_Boone.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Tevin" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Tevin.pex" destination="Scripts\BNT007_Config_Tevin.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Tevin" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Tevin.pex" destination="Scripts\BNT007_Config_Tevin.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Frank" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Frank.pex" destination="Scripts\BNT007_Config_Frank.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Frank" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Frank.pex" destination="Scripts\BNT007_Config_Frank.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Anya" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Anya.pex" destination="Scripts\BNT007_Config_Anya.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Anya" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Anya.pex" destination="Scripts\BNT007_Config_Anya.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Cornelius" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Cornelius.pex" destination="Scripts\BNT007_Config_Cornelius.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Cornelius" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Cornelius.pex" destination="Scripts\BNT007_Config_Cornelius.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Warner" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Warner.pex" destination="Scripts\BNT007_Config_Warner.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Warner" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Warner.pex" destination="Scripts\BNT007_Config_Warner.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Carlos" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Carlos.pex" destination="Scripts\BNT007_Config_Carlos.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Carlos" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Carlos.pex" destination="Scripts\BNT007_Config_Carlos.pex" />
+        </files>
+      </pattern>
+    </patterns>
+  </conditionalFileInstalls>
+</config>

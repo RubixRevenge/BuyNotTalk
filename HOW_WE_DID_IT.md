@@ -1,0 +1,13 @@
+# How we built BuyNotTalk
+
+BuyNotTalk started with a narrow question: could the first visit go straight to the merchant's existing service? We followed the vanilla greeting, its quest conditions and the next available business dialogue. When the game already had a completion stage for the greeting, the coordinator could request that stage without replacing the service dialogue.
+
+Nine merchants use one coordinator. Each selection supplies a small Papyrus module with the same interface and an On or Off result. The installer swaps that merchant's module independently. The coordinator checks the selection, the location, quest readiness and the exact stage before requesting a change. For Carlos Shenton in HopeTown, the target is stage 400 of DialogueHopeTown. It runs the latent stage call outside the guard and tracks the in-flight request to keep repeated events from submitting the same change.
+
+Wen Tseng uses a narrower exception. Her independently selectable Small Master changes the condition on the greeting scene, preserving the existing Buy dialogue. The shared plugin and Wen's optional plugin are the only two plugins. All ten merchants start selected on three populated regional pages.
+
+Diagnostic logging is a native Gameplay Option with zero XP contribution. The coordinator reads it where a diagnostic would be written. Disable is the default. The option adds no polling and leaves global Papyrus logging settings alone. The Papyrus build retains the trace calls so enabling diagnostics has a code path to use.
+
+Qualification paired static checks with owner gameplay. Installer checks covered untouched defaults, independent deselection and mixed configurations. Source verification reproduced both ESMs byte for byte and compared all nineteen script disassemblies after normalizing compiler timestamps and declaration ordering. The original shipped PEX bytes were retained. The owner confirmed Carlos's greeting bypass and normal HopeTown barter. The [qualification summary](docs/QUALIFICATION.md) records the limits of the live logging and persistence observations.
+
+The owner directed product choices and performed gameplay acceptance. OpenAI Codex assisted with source, tooling, documentation and offline qualification.

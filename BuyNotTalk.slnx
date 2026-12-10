@@ -1,0 +1,19 @@
+<Solution>
+  <Project Path="src/BuyNotTalk.Authoring/BuyNotTalk.Authoring.csproj" />
+  <Project Path="tests/BuyNotTalk.Tests/BuyNotTalk.Tests.csproj" />
+  <Folder Name="/Release/">
+    <File Path="LICENSE.txt" />
+    <File Path="PERMISSIONS.md" />
+    <File Path="DISTRIBUTION-NOTICE.txt" />
+    <File Path="THIRD-PARTY-NOTICES.txt" />
+    <File Path="README.md" />
+    <File Path="CONTRIBUTING.md" />
+    <File Path="docs/BUILD.md" />
+    <File Path="src/BuyNotTalk.Authoring/COPYING" />
+    <File Path="src/BuyNotTalk.Authoring/NOTICE.md" />
+    <File Path="tests/BuyNotTalk.Tests/COPYING" />
+    <File Path="tests/BuyNotTalk.Tests/NOTICE.md" />
+    <File Path="HOW_WE_DID_IT.md" />
+    <File Path="docs/QUALIFICATION.md" />
+  </Folder>
+</Solution>

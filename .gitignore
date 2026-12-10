@@ -1,0 +1,9 @@
+.vs/
+**/bin/
+**/obj/
+TestResults/
+build/candidate/fomod-package/
+build/candidate/fomod-sources/
+
+# Local build and inspection scratch
+/work/

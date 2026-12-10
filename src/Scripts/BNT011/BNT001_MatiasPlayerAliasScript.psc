@@ -1,0 +1,191 @@
+ScriptName BNT001_MatiasPlayerAliasScript extends ReferenceAlias
+
+Quest Property DialogueFCNeon Auto Const Mandatory
+Location Property CityNeonLocation Auto Const Mandatory
+Quest Property DialogueUCNewAtlantis Auto Const Mandatory
+Location Property CityNewAtlantisLocation Auto Const Mandatory
+
+Quest Property DialogueHopeTown Auto Const Mandatory
+Location Property HopeTownLocation Auto Const Mandatory
+GameplayOption Property DiagnosticLogging Auto Const
+
+Guard MerchantStages ProtectsFunctionLogic
+Guard CarlosStage ProtectsFunctionLogic
+Bool CarlosStageInFlight
+
+Event OnAliasInit()
+    InitializeReadiness()
+EndEvent
+
+Event OnPlayerLoadGame()
+    InitializeReadiness()
+EndEvent
+
+Event Actor.OnLocationChange(Actor akSender, Location akOldLoc, Location akNewLoc)
+    TryApplyMerchantStages()
+EndEvent
+
+Event Quest.OnQuestStarted(Quest akSender)
+    If akSender == DialogueFCNeon || akSender == DialogueUCNewAtlantis || akSender == DialogueHopeTown
+        TryApplyMerchantStages()
+    EndIf
+EndEvent
+
+Function InitializeReadiness()
+    Bool neonEnabled = BNT007_Config_Matias.IsEnabled() || BNT007_Config_Kolman.IsEnabled() || BNT007_Config_Boone.IsEnabled() || BNT007_Config_Tevin.IsEnabled() || BNT007_Config_Frank.IsEnabled()
+    Bool newAtlantisEnabled = BNT007_Config_Anya.IsEnabled() || BNT007_Config_Cornelius.IsEnabled() || BNT007_Config_Warner.IsEnabled()
+
+    Bool carlosEnabled = BNT007_Config_Carlos.IsEnabled() && DialogueHopeTown != None && HopeTownLocation != None
+
+    ; This alias owns only these readiness registrations. Reconcile the engine
+    ; registrations on load, including registrations held by the BNT-006 alias.
+    UnregisterForAllRemoteEvents()
+    If neonEnabled || newAtlantisEnabled || carlosEnabled
+        If !RegisterForRemoteEvent(Game.GetPlayer(), "OnLocationChange")
+            TraceDiagnostic("BNT007: player location registration failed.")
+        EndIf
+        If neonEnabled
+            If !RegisterForRemoteEvent(DialogueFCNeon, "OnQuestStarted")
+                TraceDiagnostic("BNT007: Neon quest-start registration failed.")
+            EndIf
+        EndIf
+        If newAtlantisEnabled
+            If !RegisterForRemoteEvent(DialogueUCNewAtlantis, "OnQuestStarted")
+                TraceDiagnostic("BNT007: New Atlantis quest-start registration failed.")
+            EndIf
+        EndIf
+        If carlosEnabled
+            If !RegisterForRemoteEvent(DialogueHopeTown, "OnQuestStarted")
+                TraceDiagnostic("BNT010: HopeTown quest-start registration failed.")
+            EndIf
+        EndIf
+        TryApplyMerchantStages()
+    EndIf
+EndFunction
+
+Function TryApplyMerchantStages()
+    LockGuard MerchantStages
+        Actor playerRef = Game.GetPlayer()
+        If playerRef.IsInLocation(CityNeonLocation) && DialogueFCNeon.IsRunning()
+            ApplyNeonStages()
+        ElseIf playerRef.IsInLocation(CityNewAtlantisLocation) && DialogueUCNewAtlantis.IsRunning()
+            ApplyNewAtlantisStages()
+        EndIf
+    EndLockGuard
+    TryApplyCarlosStage()
+EndFunction
+
+Function TryApplyCarlosStage()
+    If !BNT007_Config_Carlos.IsEnabled() || DialogueHopeTown == None || HopeTownLocation == None
+        Return
+    EndIf
+
+    LockGuard CarlosStage
+        If CarlosStageInFlight || !Game.GetPlayer().IsInLocation(HopeTownLocation) || !DialogueHopeTown.IsRunning() || DialogueHopeTown.GetStageDone(400)
+            Return
+        EndIf
+        CarlosStageInFlight = True
+    EndLockGuard
+
+    ; Keep the in-flight claim while releasing the guard before latent SetStage.
+    TraceDiagnostic("BNT010: Carlos eligibility met; requesting DialogueHopeTown stage 400.")
+    Bool completed = DialogueHopeTown.SetStage(400)
+    LockGuard CarlosStage
+        CarlosStageInFlight = False
+    EndLockGuard
+    If completed
+        TraceDiagnostic("BNT010: DialogueHopeTown stage 400 set successfully.")
+    Else
+        TraceDiagnostic("BNT010: DialogueHopeTown stage 400 request failed.")
+    EndIf
+EndFunction
+
+Function ApplyNewAtlantisStages()
+    ; Complete only the selected actors' greetings; vanilla dialogue owns service and mission choices.
+    If BNT007_Config_Anya.IsEnabled() && !DialogueUCNewAtlantis.GetStageDone(330)
+        TraceDiagnostic("BNT007: Anya eligibility met; requesting DialogueUCNewAtlantis stage 330.")
+        If DialogueUCNewAtlantis.SetStage(330)
+            TraceDiagnostic("BNT007: DialogueUCNewAtlantis stage 330 set successfully.")
+        Else
+            TraceDiagnostic("BNT007: DialogueUCNewAtlantis stage 330 request failed.")
+        EndIf
+    EndIf
+
+    If BNT007_Config_Cornelius.IsEnabled() && !DialogueUCNewAtlantis.GetStageDone(300)
+        TraceDiagnostic("BNT008: Cornelius eligibility met; requesting DialogueUCNewAtlantis stage 300.")
+        If DialogueUCNewAtlantis.SetStage(300)
+            TraceDiagnostic("BNT008: DialogueUCNewAtlantis stage 300 set successfully.")
+        Else
+            TraceDiagnostic("BNT008: DialogueUCNewAtlantis stage 300 request failed.")
+        EndIf
+    EndIf
+
+    If BNT007_Config_Warner.IsEnabled() && !DialogueUCNewAtlantis.GetStageDone(350)
+        TraceDiagnostic("BNT008: Warner eligibility met; requesting DialogueUCNewAtlantis stage 350.")
+        If DialogueUCNewAtlantis.SetStage(350)
+            TraceDiagnostic("BNT008: DialogueUCNewAtlantis stage 350 set successfully.")
+        Else
+            TraceDiagnostic("BNT008: DialogueUCNewAtlantis stage 350 request failed.")
+        EndIf
+    EndIf
+EndFunction
+
+Function ApplyNeonStages()
+    ; Stage 100 completes Boone's greeting only. Stage 101 records a completed Sky Suite purchase.
+    ; MQ105 payment stages and RI02 persuasion/bribe stages are separate quest states.
+    If BNT007_Config_Boone.IsEnabled() && !DialogueFCNeon.GetStageDone(100)
+        TraceDiagnostic("BNT003: Boone eligibility met; requesting DialogueFCNeon stage 100.")
+        If DialogueFCNeon.SetStage(100)
+            TraceDiagnostic("BNT003: DialogueFCNeon stage 100 set successfully.")
+        Else
+            TraceDiagnostic("BNT003: DialogueFCNeon stage 100 request failed.")
+        EndIf
+    EndIf
+
+    ; Stage 470 ends Tevin's greeting. Stage 475 is his separate dialogue-controlled quest acceptance.
+    If BNT007_Config_Tevin.IsEnabled() && !DialogueFCNeon.GetStageDone(470)
+        TraceDiagnostic("BNT004: Tevin eligibility met; requesting DialogueFCNeon stage 470.")
+        If DialogueFCNeon.SetStage(470)
+            TraceDiagnostic("BNT004: DialogueFCNeon stage 470 set successfully.")
+        Else
+            TraceDiagnostic("BNT004: DialogueFCNeon stage 470 request failed.")
+        EndIf
+    EndIf
+
+    ; Stage 190 ends Frank's greeting. Stages 191/192 preserve optional Styx/history dialogue;
+    ; stage 195 is the voluntary Bare Metal acceptance and must remain dialogue-controlled.
+    If BNT007_Config_Frank.IsEnabled() && !DialogueFCNeon.GetStageDone(190)
+        TraceDiagnostic("BNT005: Frank eligibility met; requesting DialogueFCNeon stage 190.")
+        If DialogueFCNeon.SetStage(190)
+            TraceDiagnostic("BNT005: DialogueFCNeon stage 190 set successfully.")
+        Else
+            TraceDiagnostic("BNT005: DialogueFCNeon stage 190 request failed.")
+        EndIf
+    EndIf
+
+    ; Stage 310 ends Kolman's introductory flavor dialogue. It is independent
+    ; of his later Jaylen Price toggle (312) and RAD03 quest offer (315).
+    If BNT007_Config_Kolman.IsEnabled() && !DialogueFCNeon.GetStageDone(310)
+        TraceDiagnostic("BNT002: Kolman eligibility met; requesting DialogueFCNeon stage 310.")
+        If DialogueFCNeon.SetStage(310)
+            TraceDiagnostic("BNT002: DialogueFCNeon stage 310 set successfully.")
+        Else
+            TraceDiagnostic("BNT002: DialogueFCNeon stage 310 request failed.")
+        EndIf
+    EndIf
+
+    If BNT007_Config_Matias.IsEnabled() && !DialogueFCNeon.GetStageDone(350)
+        TraceDiagnostic("BNT001: Matias eligibility met; requesting DialogueFCNeon stage 350.")
+        If DialogueFCNeon.SetStage(350)
+            TraceDiagnostic("BNT001: DialogueFCNeon stage 350 set successfully.")
+        Else
+            TraceDiagnostic("BNT001: DialogueFCNeon stage 350 request failed.")
+        EndIf
+    EndIf
+EndFunction
+
+Function TraceDiagnostic(String asMessage) DebugOnly
+    If DiagnosticLogging != None && DiagnosticLogging.GetValue() == 1.0
+        Debug.Trace(asMessage)
+    EndIf
+EndFunction

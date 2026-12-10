@@ -1,0 +1,16 @@
+BuyNotTalk 1.0.0
+Copyright (c) 2026 InsaneGizzardSauce (RubixRevenge on GitHub)
+
+This release designates the original BuyNotTalk files as covered by the
+BuyNotTalk Source-Available Noncommercial License in LICENSE.txt.
+Read THIRD-PARTY-NOTICES.txt for scope and credits.
+
+Noncommercial personal use, private modifications and private builds, and
+noncommercial source-only sharing are permitted subject to the license.
+Obtain prior written owner permission before redistributing compiled ESM
+or PEX files or any package containing them. Source sharing and compiled
+redistribution are governed separately.
+
+Install with a FOMOD-capable manager. All ten merchants default on.
+Settings > Gameplay Options > BuyNotTalk > Diagnostic Logging defaults
+to Disable. Starfield controls global Papyrus log output.

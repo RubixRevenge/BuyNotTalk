@@ -1,0 +1,24 @@
+BuyNotTalk 1.0.0 — third-party notices and credits
+
+Starfield, Bethesda's game assets and trademarks, and Bethesda's tools
+remain subject to their respective owners' rights. BuyNotTalk references
+the installed Starfield master and native Papyrus interfaces. The
+archive contains authored BuyNotTalk plugin records, compiled scripts,
+FOMOD configuration and notices. It ships no Bethesda master or script
+source, other mod payload, SFSE plug-in or third-party tool binary.
+
+The native Gameplay Option record shape was checked against Richard
+Bejtlich's BuildKit reference implementation:
+https://github.com/taosecurity/BuildKit/blob/55bb0b294c3f77064926161747d8e4ab6506ef1b/GameplayOptions.cs
+BuildKit is GPL-3.0, retains its upstream license, and is not included
+or linked as a dependency. BuyNotTalk uses its own authoring code to
+write the game record format.
+
+Mutagen.Bethesda.Starfield 0.54.4 is licensed GPL-3.0-only and is linked
+by the separate build-time .NET authoring tool. Neither the tool nor
+Mutagen is included in this mod archive.
+https://www.nuget.org/packages/Mutagen.Bethesda.Starfield/0.54.4
+
+The license template is adapted with owner authorization from
+Sense Star Stuff Toggle Off at commit dc336d792d280e55b52da8caae9e65387c3327d7:
+https://github.com/RubixRevenge/SenseStarStuffToggleOff/blob/dc336d792d280e55b52da8caae9e65387c3327d7/LICENSE.txt

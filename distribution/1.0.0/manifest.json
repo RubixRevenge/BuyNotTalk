@@ -1,0 +1,138 @@
+{
+  "version": "1.0.0",
+  "archive": "BuyNotTalkv1.0.0.7z",
+  "sha256": "6B024C8BEF5EF35AB1ACD7F96C1FC389EE01BF191B0C80B07B09DA73DAE87B10",
+  "priorFrozenArchiveSHA256": "7585D53B2B3FE22170BD07F36FADAA3D1AFCC94F84F3D547D94D452C21C7FA9D",
+  "files": [
+    {
+      "path": "BuyNotTalk.esm",
+      "bytes": 1008,
+      "sha256": "9565963EFA590C9919BFE48020603EE9B96FAE9953E100EF186B516C0C13B944"
+    },
+    {
+      "path": "DISTRIBUTION-NOTICE.txt",
+      "bytes": 802,
+      "sha256": "772E5814999C99EAB58CA946D13E3F94DD381F9B551BFEEA5F9DCA08CB661D50"
+    },
+    {
+      "path": "fomod/info.xml",
+      "bytes": 196,
+      "sha256": "8660FCBD7731597034F598B19E17D1F88D6198B469077FEB3BFE17E9BE585E49"
+    },
+    {
+      "path": "fomod/ModuleConfig.xml",
+      "bytes": 10859,
+      "sha256": "7E33071E96676205CCA6CAAA455DC62D57806588D00726FD2B3789A8E96E8127"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 5549,
+      "sha256": "6D0CC6E941A522F57B51218180813C3A0C16D6DAA3BA5257C6EFBD8E043D0153"
+    },
+    {
+      "path": "Off/BNT007_Config_Anya.pex",
+      "bytes": 296,
+      "sha256": "B088FF3F48DEC216D1DB8A1212476CF81D5BD437FC7BC6FFEEF346B4B19E7E31"
+    },
+    {
+      "path": "Off/BNT007_Config_Boone.pex",
+      "bytes": 298,
+      "sha256": "1A54309DF6568DD1C90AE5C323D6552299E09139E9CA643DA45A65E382D0520A"
+    },
+    {
+      "path": "Off/BNT007_Config_Carlos.pex",
+      "bytes": 300,
+      "sha256": "065EE1103ACFE4368328782EDAD0AC7B12DFED4888E9F4B4173A9ECDC69A8E1E"
+    },
+    {
+      "path": "Off/BNT007_Config_Cornelius.pex",
+      "bytes": 306,
+      "sha256": "E17BBEEBEDF7EAB4E8F2F09B1871B119D9094A396EABF704255B5996ACBD8CCD"
+    },
+    {
+      "path": "Off/BNT007_Config_Frank.pex",
+      "bytes": 298,
+      "sha256": "61BFEBA7791DD24AE342E82BD86D18770375E6F49CBA3B2B9F37BB238124AEE3"
+    },
+    {
+      "path": "Off/BNT007_Config_Kolman.pex",
+      "bytes": 300,
+      "sha256": "CB6B1E79E2D71D6F1DD5CEB2BC0D8D350118BEBDB64FCB0FD19E48E9C4665D73"
+    },
+    {
+      "path": "Off/BNT007_Config_Matias.pex",
+      "bytes": 300,
+      "sha256": "808DD215EEF924EC14DF67015A3DE8C04A4137B8695ADEF21F7482319CDA93AD"
+    },
+    {
+      "path": "Off/BNT007_Config_Tevin.pex",
+      "bytes": 298,
+      "sha256": "2BBF614B5E337156B07AC237CC8A31B73D476B845B600DE99298F734F4085433"
+    },
+    {
+      "path": "Off/BNT007_Config_Warner.pex",
+      "bytes": 300,
+      "sha256": "3096412F78354C1305AD90896F384D4A26AF9F9DB38F7485F090243472CC091D"
+    },
+    {
+      "path": "On/BNT007_Config_Anya.pex",
+      "bytes": 296,
+      "sha256": "DED04DE674A3A6F7ACC3A91331FB145DC71815DC96B51AD5D08C8D97D323D3E8"
+    },
+    {
+      "path": "On/BNT007_Config_Boone.pex",
+      "bytes": 298,
+      "sha256": "34D8B45386673D2C3022EADB3E76E1D6D4A40E2F2DCCFDE6A904B46221CC5C9F"
+    },
+    {
+      "path": "On/BNT007_Config_Carlos.pex",
+      "bytes": 300,
+      "sha256": "A20E875DE99057621751316A713BE50BB4D07520727D73B011236A0275A9A891"
+    },
+    {
+      "path": "On/BNT007_Config_Cornelius.pex",
+      "bytes": 306,
+      "sha256": "6F549EABF26BF9609B972882E46583DDBC55DD5E4D61DC43C7275765D173BF5C"
+    },
+    {
+      "path": "On/BNT007_Config_Frank.pex",
+      "bytes": 298,
+      "sha256": "4971CAB9D27738FAEB8FFF184FF04A5DCC3B2BC78E233470669D4246F5927825"
+    },
+    {
+      "path": "On/BNT007_Config_Kolman.pex",
+      "bytes": 300,
+      "sha256": "479237BA37D70613C6A493505E483F088E4C0DAFBEC874D4232F6CAF954206E3"
+    },
+    {
+      "path": "On/BNT007_Config_Matias.pex",
+      "bytes": 300,
+      "sha256": "6848B808BCFC446758446F1B83BD9CB7DB4D1FF3C72ABEC6D31C70671B8EE611"
+    },
+    {
+      "path": "On/BNT007_Config_Tevin.pex",
+      "bytes": 298,
+      "sha256": "3EA4BF1B9568F33D64CB5B2E9A0DB121CC4CEC25D8D22311BAA7501C70D538CA"
+    },
+    {
+      "path": "On/BNT007_Config_Warner.pex",
+      "bytes": 300,
+      "sha256": "C8E8B33834C86183AE21CF5D932F28F6BC0FA4B8A130105656936F2F0BEE8674"
+    },
+    {
+      "path": "Scripts/BNT001_MatiasPlayerAliasScript.pex",
+      "bytes": 8355,
+      "sha256": "23F245CF0AD6F4ABE83768130C5EC2E0FCC62FDF6ADE8F4939D63D19D905606B"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.txt",
+      "bytes": 1370,
+      "sha256": "821FFAAA14F631555026DDA2354CDFAD9A54C2531727B7C70756132396041E35"
+    },
+    {
+      "path": "Wen/BuyNotTalk-Wen.esm",
+      "bytes": 984,
+      "sha256": "9C7A13393210FA3CA007ED9178F6ABCB3A62B952E352934F20A5CF500EAECA82"
+    }
+  ]
+}
