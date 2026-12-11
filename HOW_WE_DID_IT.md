@@ -1,5 +1,11 @@
 # How we built BuyNotTalk
 
+## v1.1.0 addendum
+
+The Neon expansion reused the shared coordinator and added independent On/Off modules for James, Dietrich and Saburo. Each vanilla greeting had its own exact completion stage. James’s Rosa topic and quest acceptance use separate states, which the coordinator leaves to player dialogue. See the [v1.1.0 qualification](docs/QUALIFICATION.md).
+
+## Original release
+
 BuyNotTalk started with a narrow question: could the first visit go straight to the merchant's existing service? We followed the vanilla greeting, its quest conditions and the next available business dialogue. When the game already had a completion stage for the greeting, the coordinator could request that stage without replacing the service dialogue.
 
 Nine merchants use one coordinator. Each selection supplies a small Papyrus module with the same interface and an On or Off result. The installer swaps that merchant's module independently. The coordinator checks the selection, the location, quest readiness and the exact stage before requesting a change. For Carlos Shenton in HopeTown, the target is stage 400 of DialogueHopeTown. It runs the latent stage call outside the guard and tracks the in-flight request to keep repeated events from submitting the same change.

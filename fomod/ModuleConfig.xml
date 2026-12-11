@@ -98,6 +98,33 @@
                 <type name="Recommended" />
               </typeDescriptor>
             </plugin>
+          <plugin name="James Newill — Newill’s Goods">
+              <description>Skip the introductory dialogue with James Newill.</description>
+              <conditionFlags>
+                <flag name="BNT_Newill">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+          <plugin name="Dietrich Sieghart — Sieghart’s Outfitters">
+              <description>Skip the introductory dialogue with Dietrich Sieghart.</description>
+              <conditionFlags>
+                <flag name="BNT_Sieghart">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+          <plugin name="Saburo Okadigbo — Mining League">
+              <description>Skip the introductory dialogue with Saburo Okadigbo.</description>
+              <conditionFlags>
+                <flag name="BNT_Saburo">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
           </plugins>
         </group>
       </optionalFileGroups>
@@ -266,6 +293,54 @@
           <file source="Off\BNT007_Config_Carlos.pex" destination="Scripts\BNT007_Config_Carlos.pex" />
         </files>
       </pattern>
-    </patterns>
+    <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Newill" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Newill.pex" destination="Scripts\BNT007_Config_Newill.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Newill" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Newill.pex" destination="Scripts\BNT007_Config_Newill.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Sieghart" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Sieghart.pex" destination="Scripts\BNT007_Config_Sieghart.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Sieghart" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Sieghart.pex" destination="Scripts\BNT007_Config_Sieghart.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Saburo" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Saburo.pex" destination="Scripts\BNT007_Config_Saburo.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Saburo" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Saburo.pex" destination="Scripts\BNT007_Config_Saburo.pex" />
+        </files>
+      </pattern>
+      </patterns>
   </conditionalFileInstalls>
 </config>

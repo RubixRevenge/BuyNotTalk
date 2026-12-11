@@ -15,5 +15,10 @@
     <File Path="tests/BuyNotTalk.Tests/NOTICE.md" />
     <File Path="HOW_WE_DID_IT.md" />
     <File Path="docs/QUALIFICATION.md" />
+    <File Path="CHANGELOG.md" />
+    <File Path="RELEASE_NOTES.md" />
+    <File Path="distribution/1.1.0/manifest.json" />
+    <File Path="fomod/ModuleConfig.xml" />
+    <File Path="src/Scripts/BNT012/BNT001_MatiasPlayerAliasScript.psc" />
   </Folder>
 </Solution>
