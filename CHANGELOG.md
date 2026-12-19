@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.2.0 · 2026-12-19
+
+Added Veronica Young and Franchesca Moore in Neon and Lon Anderssen on a new Red Mile page. All 16 merchants can be selected independently. See [release notes](RELEASE_NOTES.md).
+
 ## 1.1.0 · 2026-12-10
 
-Added James Newill, Dietrich Sieghart and Saburo Okadigbo as independent Neon selections. See [release notes](RELEASE_NOTES.md).
+Added James Newill, Dietrich Sieghart and Saburo Okadigbo as independent Neon selections. See [release notes](https://github.com/RubixRevenge/BuyNotTalk/blob/v1.1.0/RELEASE_NOTES.md).
 
 ## 1.0.0
 

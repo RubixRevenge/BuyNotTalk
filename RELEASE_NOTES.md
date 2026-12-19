@@ -1,17 +1,15 @@
-# BuyNotTalk v1.1.0
+# BuyNotTalk v1.2.0
 
-Adds independent Neon installer choices for:
+Three new selections bring the total to 16. All are enabled by default.
 
-- James Newill at Newill's Goods
-- Dietrich Sieghart at Sieghart's Outfitters
-- Saburo Okadigbo at the Mining League
+- **Veronica Young, Taiyo Astroneering**. Talk to Veronica immediately and access ship purchases and customization. Her optional plugin prevents the opening customer conversation from delaying service.
+- **Franchesca Moore, Frankie's Grab & Go**. Go straight to trade in Neon.
+- **Lon Anderssen, Red Mile**. Reach ship services without the mandatory introduction.
 
-On the verified Neon checkpoint, each selected merchant skipped the mandatory introduction and exposed the existing Buy option. With all three deselected, their vanilla introductions appeared. James's Rosa topic and the *All For One* and *Saburo's Solution* offers were available. Full quest completion and rewards were outside this test.
+When replacing a previous installation in Vortex, disable the old package first. Choose your merchants and deploy. Check that BuyNotTalk.esm is active, along with BuyNotTalk-Wen.esm and BuyNotTalk-Veronica.esm when their respective merchants are selected. Deselecting a merchant cannot undo a dialogue stage already saved in your game.
 
-Install `BuyNotTalkv1.1.0.7z` through Vortex and choose your merchants. Keep your mod configuration fixed during an ongoing playthrough. Use an independent pre-contact save to compare greeting behavior.
+No new runtime dependencies. Licensing and permissions are unchanged.
 
-Tested on Starfield PC Steam 1.16.244.0 with Vortex 2.8.1.0 and FOMOD 0.13.4. Licensing and permissions are unchanged.
-
-- Archive size: 8,450 bytes
-- SHA-256: `87982C939B25A843ABB718D20AC90379B61D46BF507A11DB1C3093507CE2EBE3`
-- [Qualification](docs/QUALIFICATION.md)
+- Archive BuyNotTalkv1.2.0.7z (10,291 bytes)
+- SHA-256 8BCFFD9C2D1D5FAA736DBEC75397E735618553AC9D7B8B6DFC7B5CA81CD3C927
+- [Qualification and limits](docs/QUALIFICATION.md)

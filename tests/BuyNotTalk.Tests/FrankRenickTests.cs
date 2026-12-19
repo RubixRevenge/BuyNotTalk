@@ -110,13 +110,13 @@ public sealed class FrankRenickTests : IClassFixture<MatiasStarfieldFixture>
     public void Frank_ControllerSetsOnlyGreetingStageAndPreservesAllOptionalStages()
     {
         var source = File.ReadAllText(MatiasStarfieldFixture.CoordinatorSourcePath);
-        Assert.Contains("GetStageDone(190)", source, StringComparison.Ordinal);
-        Assert.Contains("SetStage(190)", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("SetStage(191)", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("SetStage(192)", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("SetStage(195)", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("SetStage(200)", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("SetStage(455)", source, StringComparison.Ordinal);
+        Assert.Contains("DialogueFCNeon.GetStageDone(190)", source, StringComparison.Ordinal);
+        Assert.Contains("DialogueFCNeon.SetStage(190)", source, StringComparison.Ordinal);
+        Assert.DoesNotMatch(@"(?i)\bDialogueFCNeon\s*\.\s*SetStage\s*\(\s*191\s*\)", source);
+        Assert.DoesNotMatch(@"(?i)\bDialogueFCNeon\s*\.\s*SetStage\s*\(\s*192\s*\)", source);
+        Assert.DoesNotMatch(@"(?i)\bDialogueFCNeon\s*\.\s*SetStage\s*\(\s*195\s*\)", source);
+        Assert.DoesNotMatch(@"(?i)\bDialogueFCNeon\s*\.\s*SetStage\s*\(\s*200\s*\)", source);
+        Assert.DoesNotMatch(@"(?i)\bDialogueFCNeon\s*\.\s*SetStage\s*\(\s*455\s*\)", source);
         Assert.Contains("DialogueFCNeon.IsRunning()", source, StringComparison.Ordinal);
         Assert.Contains("playerRef.IsInLocation(CityNeonLocation)", source, StringComparison.Ordinal);
     }

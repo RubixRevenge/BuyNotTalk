@@ -1,5 +1,13 @@
 # How we built BuyNotTalk
 
+## v1.2.0 addendum
+
+Veronica had two separate delays. A trigger started a customer scene after eight seconds, and a second introduction controlled access to ship services. Advancing the introduction alone could still leave a delayed interruption. Her optional plugin changes the trigger's StageToSet from 100 to -1. The coordinator handles Taiyo stages 150 and 200. Leaving Veronica unchecked omits that plugin.
+
+At Red Mile the order matters. Lon's stage 201 must be confirmed before stage 200. A retry can finish a partially completed sequence. Frank's optional dialogue in Neon also uses 200, which exposed a problem in an older source test. We now check both the quest and the stage number.
+
+We also tested the actual service menus. A ship vendor lookup reported an error before Lon's stage changes, but the sales screen displayed four ships. That resolved whether the inventory opened in this run. It left the completeness of the inventory open.
+
 ## v1.1.0 addendum
 
 The Neon expansion reused the shared coordinator and added independent On/Off modules for James, Dietrich and Saburo. Each vanilla greeting had its own exact completion stage. James’s Rosa topic and quest acceptance use separate states, which the coordinator leaves to player dialogue. See the [v1.1.0 qualification](docs/QUALIFICATION.md).

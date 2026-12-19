@@ -42,9 +42,13 @@ def normalize(path):
     return tuple(re.sub(r'[ 	]+(?=;@line\b)', ' ', text).splitlines())
 
 accepted, release_disassembly, rebuilt = map(Path, sys.argv[1:4])
-expected_scripts = int(sys.argv[4]) if len(sys.argv) == 5 else 19
-for name in ('BuyNotTalk.esm', 'BuyNotTalk-Wen.esm'):
-    reference = accepted / (name if name == 'BuyNotTalk.esm' else 'Wen/' + name)
+expected_scripts = int(sys.argv[4]) if len(sys.argv) == 5 else 29
+plugins = ['BuyNotTalk.esm', 'Wen/BuyNotTalk-Wen.esm']
+if expected_scripts == 29:
+    plugins.append('Veronica/BuyNotTalk-Veronica.esm')
+for relative in plugins:
+    name = Path(relative).name
+    reference = accepted / relative
     assert (rebuilt / name).read_bytes() == reference.read_bytes(), name
 pex_files = sorted(p.relative_to(rebuilt) for p in rebuilt.rglob('*.disassemble.pas'))
 assert len(pex_files) == expected_scripts
@@ -52,4 +56,4 @@ assert set(pex_files) == {p.relative_to(release_disassembly) for p in release_di
 for file in pex_files:
     assert normalize(rebuilt / file) == normalize(release_disassembly / file), file
     print('PASS:', file)
-print(f'PASS: both source-built ESMs match accepted bytes; {expected_scripts} PEX disassemblies match after normalizing timestamps and named declaration ordering.')
+print(f'PASS: {len(plugins)} source-built ESMs match accepted bytes; {expected_scripts} PEX disassemblies match after normalizing timestamps and named declaration ordering.')

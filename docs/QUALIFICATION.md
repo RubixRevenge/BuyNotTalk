@@ -1,5 +1,12 @@
 # BuyNotTalk qualification
 
+## v1.2.0
+
+- **Installer**. The packaged XML passed schema validation. The Vortex installer component passed 67 targeted configurations plus defaults and backward deselection, covering every combination of the three additions. All 18 files deployed by the all-enabled install matched the expected hashes. The two existing plugins retained their bytes.
+- **Gameplay**. The final Vortex install passed first-contact checks for Veronica, Franchesca and Lon. The log recorded Neon 600, Taiyo 150 then 200, and Red Mile 201 then 200. Earlier tests with identical gameplay files included a Narwhal purchase, customization at Taiyo and Red Mile, and a purchase from Franchesca.
+- **Limits**. Lon displayed four ships despite a ShipList lookup error 17 seconds before the Red Mile stage changes. No completed purchase from Lon or full inventory comparison was recorded. The cause remains unconfirmed. Customer disposition, a separately timed interruption check, repairs, the spontaneous Lon and Mei exchange, and the relevant Mob Mentality, Saburo's Solution and Guilty Parties branches remain unverified. Selection-off checks for these additions were offline.
+- **Source**. The three rebuilt ESMs matched byte for byte. All 29 PEX files matched after disassembly normalization. The 26 regional tests passed. See the [build guide](BUILD.md) and [37-file manifest](../distribution/1.2.0/manifest.json).
+
 ## v1.1.0
 
 - **Installer.** The extracted production archive passed integrity and schema validation with Vortex 2.8.1.0 and FOMOD 0.13.4. The native installer passed 41 explicit selections, untouched defaults, and backward deselection. All 43 destination, copy, hash, and activation maps matched the gameplay-qualified candidate. The test covered each new option alone and deselected, existing mappings, shared components, and temporary file-tree replacement. All 13 merchants default to selected.

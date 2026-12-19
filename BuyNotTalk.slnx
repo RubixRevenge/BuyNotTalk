@@ -17,8 +17,18 @@
     <File Path="docs/QUALIFICATION.md" />
     <File Path="CHANGELOG.md" />
     <File Path="RELEASE_NOTES.md" />
-    <File Path="distribution/1.1.0/manifest.json" />
+    <File Path="distribution/1.2.0/manifest.json" />
     <File Path="fomod/ModuleConfig.xml" />
-    <File Path="src/Scripts/BNT012/BNT001_MatiasPlayerAliasScript.psc" />
+    <File Path="src/Scripts/BNT013/BNT001_MatiasPlayerAliasScript.psc" />
+    <File Path="fomod/info.xml" />
+  </Folder>
+  <Folder Name="/Build and qualification/">
+    <File Path="eng/Build-Veronica.py" />
+    <File Path="eng/Build-Wen.py" />
+    <File Path="eng/Set-ReleaseDescription.py" />
+    <File Path="eng/Verify-ReleaseSource.py" />
+    <File Path="eng/Finalize-Bnt013.py" />
+    <File Path="eng/Test-Bnt013Coordinator.cjs" />
+    <File Path="eng/Test-Bnt013Installer.cjs" />
   </Folder>
 </Solution>
