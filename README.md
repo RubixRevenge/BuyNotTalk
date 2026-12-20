@@ -1,12 +1,12 @@
-# BuyNotTalk 1.2.0
+# BuyNotTalk 1.3.0
 
 Skip mandatory first-contact dialogue for selected Starfield merchants and reach their existing shopping or service options sooner. The BuyNotTalk mod is source-available noncommercial freeware under [LICENSE.txt](LICENSE.txt). The separate [authoring tool](src/BuyNotTalk.Authoring/NOTICE.md) and [test suite](tests/BuyNotTalk.Tests/NOTICE.md) are GPL-3.0-only.
 
 ## Installation
 
-1. Install BuyNotTalkv1.2.0.7z through Vortex. The archive includes LICENSE.txt, the distribution notice, and third-party notices. When replacing an earlier BuyNotTalk installation, disable the older package before deployment.
-2. Choose merchants on the **New Atlantis**, **Neon**, **HopeTown** and **Red Mile** pages. All 16 are selected by default and can be toggled independently.
-3. Deploy and check that BuyNotTalk.esm is active. Enable BuyNotTalk-Wen.esm when selecting Wen and BuyNotTalk-Veronica.esm when selecting Veronica.
+1. Install [BuyNotTalkv1.3.0.7z](https://github.com/RubixRevenge/BuyNotTalk/releases/download/v1.3.0/BuyNotTalkv1.3.0.7z) through Vortex. The archive includes LICENSE.txt, the distribution notice, and third-party notices. When replacing an earlier BuyNotTalk installation, disable the older package before deployment.
+2. Choose NPCs on the **New Atlantis**, **Neon**, **HopeTown**, **Red Mile** and **The Key** pages. All 21 are selected by default and can be toggled independently.
+3. Deploy and check that BuyNotTalk.esm is active. Enable BuyNotTalk-Wen.esm when selecting Wen and BuyNotTalk-Veronica.esm when selecting Veronica. Enable BuyNotTalk-Shinya.esm if you selected Shinya.
 
 | Region | Merchants |
 | --- | --- |
@@ -14,6 +14,15 @@ Skip mandatory first-contact dialogue for selected Starfield merchants and reach
 | Neon | Matias Durant (Kore Kinetics), Kolman Lang (Trade Authority), Boone Morgan (Astral Lounge), Tevin Anastas (The Emporium), Frank Renick (Neon Tactical), James Newill (Newill’s Goods), Dietrich Sieghart (Sieghart’s Outfitters), Saburo Okadigbo (Mining League), Franchesca Moore (Frankie’s Grab & Go), Veronica Young (Taiyo Astroneering) |
 | HopeTown | Carlos Shenton (Best Defense) |
 | Red Mile | Lon Anderssen (Ship Services) |
+| The Key | Aludra Tahan (Weapons), Radley Jaso (Trade Authority), Jasmine Durand (Ship Services), Samina Mizrah (Medical Services), Shinya Voss (Account Registration) |
+
+## First visit to the Key
+
+Make your selections before boarding. Follow Naeva through the full tour and stay close when she introduces Shinya. His optional bypass skips the personal introduction and bomb discussion. He starts with registration at the Core. The mission board and the next meeting with Delgado still follow the normal quest.
+
+Samina offers medical purchases and her supply request when eligible. You can buy first and still offer to help. Normal availability and quest requirements apply to all four merchants.
+
+Keep a hard save from before the tour. Mods that override Shinya's introduction scene (`0022EEFE`) can conflict. If you prefer the original dialogue, leave Shinya unchecked when starting your playthrough.
 
 ## Diagnostic logging
 
@@ -35,4 +44,4 @@ The 1.2.0 gameplay session logged successful stages for Franchesca, Veronica and
 
 See the [changelog](CHANGELOG.md) and [release notes](RELEASE_NOTES.md).
 
-This repository contains the official 1.2.0 source snapshot. Open BuyNotTalk.slnx in Visual Studio. See [how we built it](HOW_WE_DID_IT.md), [build and verification instructions](docs/BUILD.md), [qualification results](docs/QUALIFICATION.md), and [contribution instructions](CONTRIBUTING.md). Check the [distribution manifest](distribution/1.2.0/manifest.json) for the archive checksum. See [permissions](PERMISSIONS.md) and [third-party notices](THIRD-PARTY-NOTICES.txt).
+This repository contains the official 1.3.0 source snapshot. Open BuyNotTalk.slnx in Visual Studio. See [how we built it](HOW_WE_DID_IT.md), [build and verification instructions](docs/BUILD.md), [qualification results](docs/QUALIFICATION.md), and [contribution instructions](CONTRIBUTING.md). Check the [distribution manifest](distribution/1.3.0/manifest.json) for the archive checksum. See [permissions](PERMISSIONS.md) and [third-party notices](THIRD-PARTY-NOTICES.txt).

@@ -13,18 +13,29 @@ const veronica='buynottalk-veronica.esm';
 const optionalPlugins = [wenPlugin,veronica];
 const optionalMasks = [256,32768];
 const optionalSources = ['wen/' + wenPlugin,'veronica/'+veronica];
-const expanded = qualificationMode === '--neon-expansion';
-const allOn = expanded ? 65535 : 1023;
-const addedBits = [13, 14];
-const addedNames = ['Moore', 'Lon'];
-assert([undefined, '--logging', '--public', '--licensed-public', '--neon-expansion'].includes(qualificationMode));
+const integrated=qualificationMode==='--shinya';
+const shinya='buynottalk-shinya.esm';
+const bit=1<<20;
+if(integrated){
+    optionalPlugins.push(shinya);
+    optionalMasks.push(bit);
+    optionalSources.push('shinya/'+shinya);
+}
+const keyMode = integrated || qualificationMode === '--key';
+const expanded = keyMode || qualificationMode === '--neon-expansion';
+const allOn = integrated ? 2097151 : keyMode ? 1048575 : expanded ? 65535 : 1023;
+const addedBits = keyMode ? [16,17,18,19] : [13, 14];
+const addedNames = keyMode ? ['Aludra','Radley','Jasmine','Samina'] : ['Moore', 'Lon'];
+assert([undefined, '--shinya', '--key', '--logging', '--public', '--licensed-public', '--neon-expansion'].includes(qualificationMode));
 const logging = qualificationMode === '--logging';
 const notices = (qualificationMode === '--licensed-public' || expanded)
     ? ['license.txt', 'distribution-notice.txt', 'third-party-notices.txt'] : [];
 const coordinator = 'bnt001_matiasplayeraliasscript.pex';
 const regions = ['New Atlantis', 'Neon', 'HopeTown', 'Red Mile'];
+if (keyMode) regions.push('The Key');
 const order = ['Matias', 'Kolman', 'Boone', 'Tevin', 'Frank', 'Anya', 'Cornelius', 'Warner', 'Carlos'];
-if (expanded) order.push('Newill','Sieghart','Saburo',...addedNames);
+if (expanded) order.push('Newill','Sieghart','Saburo','Moore','Lon');
+if (keyMode) order.push(...addedNames);
 const scripts = order.map(name => 'bnt007_config_' + name.toLowerCase() + '.pex');
 const files = fs.readdirSync(archiveRoot, { recursive: true, withFileTypes: true })
     .filter(entry => entry.isFile())
@@ -66,7 +77,7 @@ async function install(mode, mask) {
                 assert.equal(step.visible, true);
                 const [group] = step.optionalFileGroups.group;
                 assert.equal(step.optionalFileGroups.group.length, 1);
-                const merchantBits = [[5, 6, 7, 8], [0, 1, 2, 3, 4, 10,11,12,13,15], [9], [14]][current];
+                const merchantBits = [[5, 6, 7, 8], [0, 1, 2, 3, 4, 10,11,12,13,15], [9], [14], integrated ? [...addedBits,20] : addedBits][current];
                 assert.equal(group.type, 'SelectAny');
                 assert.equal(group.options.length, merchantBits.length);
                 assert(group.options.every(option => option.type === 'Recommended'));
@@ -75,6 +86,7 @@ async function install(mode, mask) {
                     const names = ['James Newill', 'Dietrich Sieghart', 'Saburo Okadigbo','Franchesca Moore','Veronica Young'];
                     names.forEach((name, index) => assert(group.options[5 + index].name.startsWith(name + ' — ')));
                 }
+                if (current === 4) assert.deepEqual(group.options.map(o=>o.name.split(' — ')[0]),['Aludra Tahan','Radley Jaso','Jasmine Durand','Samina Mizrah',...(integrated?['Shinya Voss']:[])]);
                 if (current === 3) assert.match(group.options[0].name,/^Lon Anderssen/);
                 if (current === 2) assert.match(group.options[0].name, /^Carlos Shenton/);
                 if (mode !== 'defaults') {
@@ -98,9 +110,9 @@ async function install(mode, mask) {
     );
     fileSystem.setCallbacks();
     const result = await installer.install(files, ['^fomod/'], '', '', null, false, true);
-    assert.deepEqual(visited, mode === 'backtrack' ? [0, 1, 2, 1, 2, 3] : [0, 1, 2, 3]);
+    assert.deepEqual(visited, (mode === 'backtrack' ? [0, 1, 2, 1, 2, 3] : [0, 1, 2, 3]).concat(keyMode ? [4] : []));
     const expected = new Map([['buynottalk.esm', 'buynottalk.esm'], ['scripts/' + coordinator, 'scripts/' + coordinator]]);
-    scripts.forEach((name, i) => expected.set('scripts/' + name, (mask & (1 << (i >= 8 ? i + 1 : i)) ? 'on/' : 'off/') + name));
+    scripts.forEach((name, i) => expected.set('scripts/' + name, (mask & (1 << (i >= 14 ? i + 2 : i >= 8 ? i + 1 : i)) ? 'on/' : 'off/') + name));
     optionalPlugins.forEach((name, index) => {
         if (mask & optionalMasks[index]) expected.set(name, optionalSources[index]);
     });
@@ -126,18 +138,19 @@ const watchdog = setTimeout(() => { console.error('FOMOD engine callback timed o
 
 (async () => {
     assert(native.ModInstaller.testSupported(files, ['XmlScript']).supported);
-    const changed = new Set(expanded ? ['scripts/' + coordinator] : logging ? ['buynottalk.esm', 'scripts/' + coordinator] : qualificationMode === '--public' ? ['buynottalk.esm'] : []);
+    const changed = new Set(integrated ? [] : expanded ? ['scripts/' + coordinator] : logging ? ['buynottalk.esm', 'scripts/' + coordinator] : qualificationMode === '--public' ? ['buynottalk.esm'] : []);
     for (const source of cache.keys()) {
         if (source.startsWith('fomod/') || notices.includes(source)) continue;
-        if (source === optionalSources[1]) continue;
-        if (expanded && addedNames.some(name => source.endsWith('_' + name.toLowerCase() + '.pex'))) continue;
+        if (!keyMode && source === optionalSources[1]) continue;
+        if (integrated && source === optionalSources[2]) continue;
+        if (!integrated && expanded && addedNames.some(name => source.endsWith('_' + name.toLowerCase() + '.pex'))) continue;
         const baselineBytes = fs.readFileSync(path.join(regionalBaseline, source));
         const baselineHash = createHash('sha256').update(baselineBytes).digest('hex');
         if (changed.has(source)) assert.notEqual(hashes.get(source), baselineHash, source);
         else assert.equal(hashes.get(source), baselineHash, source);
     }
     const masks = new Set([0, allOn, 0x155, 0x2aa, 0x5555, 0xaaaa, 0x6000, 0xa000, 0xc000, 0xe000]);
-    for (let i = 0; i < (expanded ? 16 : 10); i++) {
+    for (let i = 0; i < (keyMode ? 20 : expanded ? 16 : 10); i++) {
         masks.add(1 << i);
         masks.add(allOn ^ (1 << i));
     }
@@ -145,12 +158,29 @@ const watchdog = setTimeout(() => { console.error('FOMOD engine callback timed o
         if (prior.mode === 'fresh') masks.add(prior.mask);
     }
     for(let i=0;i<8;i++)masks.add(i<<13);
+    if (keyMode) for(let i=0;i<16;i++) {
+        for (const old of [0,0x5555,0xaaaa,0xffff]) masks.add((i<<16)|old);
+    }
+    if (integrated) {
+        for(const mask of [...masks]) { masks.add(mask|bit); masks.add(mask & ~bit); }
+        assert.equal(masks.size,286);
+    }
     const results = [];
     for (const mask of masks) results.push(await install('fresh', mask));
     results.push(await install('defaults', allOn));
     results.push(await install('backtrack', allOn ^ 1));
     for(const run of results) assert.equal(run.activationInstructions.length,1);
     const maps = m=>results.find(run=>run.mode==='fresh' && run.mask===m).files;
+    if(integrated){
+        for (const mask of masks) if(!(mask&bit)){
+            const on=maps(mask|bit),off=maps(mask);
+            assert.deepEqual(on.filter(f=>f.destination!==shinya),off);
+            assert.equal(on.filter(f=>f.destination===shinya).length,1);
+            assert(!off.some(f=>f.destination===shinya));
+        }
+        for(const old of [0,0x5555,0xaaaa,0xffff]) for(let m=0;m<32;m++)assert(masks.has((m<<16)|old));
+        console.log('PASS 143 Shinya pairs including 32 combinations across four legacy patterns.');
+    }
     assert.deepEqual(maps(32768).filter(f=>f.destination!==veronica),maps(0));
     assert.deepEqual(results.find(run=>run.mode==='defaults').files,maps(allOn));
     const carlosDestination = 'scripts/bnt007_config_carlos.pex';
@@ -188,9 +218,9 @@ const watchdog = setTimeout(() => { console.error('FOMOD engine callback timed o
     if (expanded) {
         for (const prior of priorResults) {
             const run = results.find(result => result.mode === prior.mode && result.mask === prior.mask)
-                ?? results.find(result => result.mode === prior.mode && result.mask === (prior.mask | (7 << 13)));
+                ?? results.find(result => result.mode === prior.mode && result.mask === (prior.mask | (integrated ? bit : keyMode ? 15 << 16 : 7 << 13)));
             assert(run, `Missing released regression: ${prior.mode} ${prior.mask}`);
-            const legacy = run.files.filter(file => file.destination !== veronica && !addedNames.some(name =>
+            const legacy = integrated ? run.files.filter(file=>file.destination!==shinya) : run.files.filter(file => (keyMode || file.destination !== veronica) && !addedNames.some(name =>
                 file.source.endsWith('_' + name.toLowerCase() + '.pex')));
             const expected = prior.files.map(file =>
                 changed.has(file.source) ? { ...file, sha256: hashes.get(file.source) } : file);
@@ -217,7 +247,7 @@ const watchdog = setTimeout(() => { console.error('FOMOD engine callback timed o
         fs.writeFileSync(destination, bytes);
     }
     assert(!fs.existsSync(path.join(current, 'buynottalk-carlos.esm')));
-    for (const [index, mask] of [allOn, allOn ^ 32768, 32768, 0, allOn].entries()) {
+    for (const [index, mask] of (integrated ? [allOn, allOn^bit, bit, 0, allOn] : [allOn, allOn ^ 32768, 32768, 0, allOn]).entries()) {
         const next = path.join(scratchRoot, `replacement-${index}`);
         const result = results.find(run => run.mode === 'fresh' && run.mask === mask);
         for (const file of result.files) {

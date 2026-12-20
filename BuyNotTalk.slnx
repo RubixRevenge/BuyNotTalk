@@ -2,6 +2,10 @@
   <Project Path="src/BuyNotTalk.Authoring/BuyNotTalk.Authoring.csproj" />
   <Project Path="tests/BuyNotTalk.Tests/BuyNotTalk.Tests.csproj" />
   <Folder Name="/Release/">
+    <File Path="eng/Finalize-Bnt014.py" />
+    <File Path="eng/Build-Shinya.py" />
+    <File Path="distribution/1.3.0/installation.json" />
+    <File Path="distribution/1.3.0/SHA256SUMS.txt" />
     <File Path="LICENSE.txt" />
     <File Path="PERMISSIONS.md" />
     <File Path="DISTRIBUTION-NOTICE.txt" />
@@ -17,9 +21,9 @@
     <File Path="docs/QUALIFICATION.md" />
     <File Path="CHANGELOG.md" />
     <File Path="RELEASE_NOTES.md" />
-    <File Path="distribution/1.2.0/manifest.json" />
+    <File Path="distribution/1.3.0/manifest.json" />
     <File Path="fomod/ModuleConfig.xml" />
-    <File Path="src/Scripts/BNT013/BNT001_MatiasPlayerAliasScript.psc" />
+    <File Path="src/Scripts/BNT014/BNT001_MatiasPlayerAliasScript.psc" />
     <File Path="fomod/info.xml" />
   </Folder>
   <Folder Name="/Build and qualification/">

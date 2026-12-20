@@ -1,5 +1,14 @@
 # BuyNotTalk qualification
 
+## v1.3.0
+
+- All 46 archive members were checked. Only the installer version changed after gameplay acceptance. The four ESMs and 37 PEX files match the accepted build byte for byte.
+- The installer passed 288 runs covering 286 distinct selections plus defaults and backtracking. All 32 combinations of the five Key options were exercised across four earlier selection patterns. All 143 paired Shinya checks changed only its optional plugin.
+- All 23 deployed files matched the all-enabled configuration. Gameplay covered Naeva's handoff, Shinya's registration, the four merchants, mission board access and progression to Delgado. The release archive was verified offline against those accepted gameplay files.
+- A ship inventory initialization error was logged before the Jasmine visit. Ship services passed in the same session. Full stock coverage and the cause of that diagnostic remain unverified.
+
+See the [default installation manifest](../distribution/1.3.0/installation.json) and [archive manifest](../distribution/1.3.0/manifest.json).
+
 ## v1.2.0
 
 - **Installer**. The packaged XML passed schema validation. The Vortex installer component passed 67 targeted configurations plus defaults and backward deselection, covering every combination of the three additions. All 18 files deployed by the all-enabled install matched the expected hashes. The two existing plugins retained their bytes.

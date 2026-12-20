@@ -1,15 +1,14 @@
-# BuyNotTalk v1.2.0
+# BuyNotTalk v1.3.0
 
-Three new selections bring the total to 16. All are enabled by default.
+The Key joins the installer with five independent choices. All 21 NPCs are selected by default.
 
-- **Veronica Young, Taiyo Astroneering**. Talk to Veronica immediately and access ship purchases and customization. Her optional plugin prevents the opening customer conversation from delaying service.
-- **Franchesca Moore, Frankie's Grab & Go**. Go straight to trade in Neon.
-- **Lon Anderssen, Red Mile**. Reach ship services without the mandatory introduction.
+- **Aludra Tahan and Radley Jaso** offer trading without their first-contact exchanges.
+- **Jasmine Durand** offers ship services without the introductory conversation.
+- **Samina Mizrah** lets you shop or offer to help with her supply problem. Shopping leaves Doctor's Orders available when eligible.
+- **Shinya Voss** skips his personal introduction and bomb discussion. Naeva still gives the full tour. Stay close at the handoff to hear Shinya begin registration at the Core. The chair sequence, later choices, mission board and route to Delgado remain available.
 
-When replacing a previous installation in Vortex, disable the old package first. Choose your merchants and deploy. Check that BuyNotTalk.esm is active, along with BuyNotTalk-Wen.esm and BuyNotTalk-Veronica.esm when their respective merchants are selected. Deselecting a merchant cannot undo a dialogue stage already saved in your game.
+Install **BuyNotTalkv1.3.0.7z** through Vortex before boarding the Key. Replace the previous package and keep your existing selections. If you select Shinya, enable **BuyNotTalk-Shinya.esm**. Keep a hard save from before the tour. Other mods that change Shinya's introduction scene may conflict.
 
-No new runtime dependencies. Licensing and permissions are unchanged.
+No new runtime dependencies. No SFSE required. Tested on PC with Steam and Vortex.
 
-- Archive BuyNotTalkv1.2.0.7z (10,291 bytes)
-- SHA-256 8BCFFD9C2D1D5FAA736DBEC75397E735618553AC9D7B8B6DFC7B5CA81CD3C927
-- [Qualification and limits](docs/QUALIFICATION.md)
+**SHA-256** `c62e2d535d8af6ca48f4b17a3e98d900052c71c0fe2567c5bc09ecac467ec2d8`

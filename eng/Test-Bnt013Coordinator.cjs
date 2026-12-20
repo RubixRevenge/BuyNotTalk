@@ -13,6 +13,7 @@ for (const [, name, body] of assembly.matchAll(/^\s*\.function (\S+)[^\r\n]*\r?\
     functions.set(name, lines.filter(Boolean));
 }
 
+const keyForms=new Map([[0x15358,'KeyQuest'],[0x1535a,'Key'],[0x192d2,'CF02'],[0x23c6f1,'CF04']]);
 const taiyo='Taiyo';
 const red = 'DialogueRedMile';
 const expanded = process.argv[5] === '--neon-expansion';
@@ -28,7 +29,7 @@ const locationProperties = new Map([
 
 // Execute the compiled control flow with explicit stand-ins for Starfield natives.
 // Unknown instructions or native calls fail the test, including automatic service calls.
-function runEvent(event, initial, choices, location, running, { noCommit=0, alias=true, actor=true, failAt = 0, missingForm = 0, fail = false, nested = false, missing = false, sender = hopeQuest, option = () => 0, missingOption = false, repeat = 1 } = {}) {
+function runEvent(event, initial, choices, location, running, { completed=[], stageEvent=1800, noCommit=0, alias=true, actor=true, failAt = 0, missingForm = 0, fail = false, nested = false, missing = false, sender = hopeQuest, option = () => 0, missingOption = false, repeat = 1 } = {}) {
     const done = new Set(initial);
     const requests = [];
     const messages = [];
@@ -47,7 +48,7 @@ function runEvent(event, initial, choices, location, running, { noCommit=0, alia
         const vars = new Map([
             [cityQuest, cityQuest], [neonQuest, neonQuest], [hopeQuest, missing ? null : hopeQuest],
             ['::DiagnosticLogging_var', missingOption ? null : 'loggingOption'], ['asMessage', message],
-            ...locationProperties, ['akSender', sender], ['None', null], ['True', true], ['False', false],
+            ...locationProperties, ['auiStageID',stageEvent], ['akSender', sender], ['None', null], ['True', true], ['False', false],
         ]);
         const read = key => {
             if (/^-?\d+(\.\d+)?$/.test(key)) return Number(key);
@@ -91,6 +92,7 @@ function runEvent(event, initial, choices, location, running, { noCommit=0, alia
                         break;
                     }
                     if (a === 'game' && b === 'GetForm') {
+                        if(keyForms.has(+d)){vars.set(c,+d===missingForm?null:keyForms.get(+d));break;}
                         assert([0x2b2c2b,0x2ce0c9,0x27a4f0,0x27a9a2].includes(+d));
                         vars.set(c, +d === missingForm ? null : +d===0x27a4f0?taiyo:+d===0x27a9a2?'Store':+d === 0x2b2c2b ? red : 'Red Mile');
                     } else if(a==='game' && b==='IsPluginInstalled'){
@@ -122,14 +124,19 @@ function runEvent(event, initial, choices, location, running, { noCommit=0, alia
                     } else if (a === 'IsInLocation') {
                         vars.set(c, location.includes(read(d)));
                     } else if (a === 'IsRunning') vars.set(c, running.has(read(b)));
-                    else if (a === 'GetStageDone') vars.set(c, done.has(read(b)===taiyo?'T'+d:Number(d)));
+                    else if (a === 'IsCompleted') {
+                        assert(['CF02','CF04'].includes(read(b)));vars.set(c,completed.includes(read(b)));
+                    } else if (a === 'GetStageDone') vars.set(c, done.has(read(b)==='CF02'?'C'+d:read(b)==='KeyQuest'?'K'+d:read(b)===taiyo?'T'+d:Number(d)));
                     else if (a === 'SetStage') {
                         const stage = Number(d);
                         assert.equal(guards.size,0,'latent call under guard');
-                        const id=read(b)===taiyo?'T'+d:stage;
+                        const id=read(b)==='KeyQuest'?'K'+d:read(b)===taiyo?'T'+d:stage;
                         assert(!done.has(id),'duplicate request');
                         requests.push(id);
-                        if(read(b)===taiyo){
+                        if(read(b)==='KeyQuest'){
+                            assert([500,400,300,800].includes(stage));
+                            assert.equal(name,'ApplyKeyStages');
+                        }else if(read(b)===taiyo){
                             assert([150,200].includes(stage));
                             if(stage===200)assert(done.has('T150'));
                         }else{
@@ -234,7 +241,7 @@ console.log('PASS: shipped coordinator bytecode readiness, exact stage, failure 
 
 if (hasLogging) {
     assert.equal((assembly.match(/\bCallStatic debug Trace\b/g) || []).length, 1);
-    assert.equal((assembly.match(/\bCallMethod TraceDiagnostic\b/g) || []).length, expanded ? 60 : 31);
+    assert.equal((assembly.match(/\bCallMethod TraceDiagnostic\b/g) || []).length, process.argv[17]==='--key' ? 60 + 4 * 3 + 2 : expanded ? 60 : 31);
     for (const [location, stages] of [
         ['Neon', [100, 470, 190, 310, 350]], ['New Atlantis', [330, 300, 350]], ['HopeTown', [400]],
     ]) {
@@ -348,3 +355,45 @@ for(let mask=0;mask<8;mask++){
  assert.deepEqual(actual(['Space'],[taiyo,neonQuest,red]),[]);
 }
 console.log('PASS: all 8 new merchant combinations from native copy maps, including store in Neon.');
+
+if (process.argv[17]==='--key') {
+ const ids=['K500','K400','K300','K800'];
+ const names=['aludra','radley','jasmine','samina'];
+ const run=(options={},done=['C1800'],selection=names,here=['Key'],running=['KeyQuest'],event='OnPlayerLoadGame') =>
+   runEvent(event,done,new Set(selection),here,new Set(running),options);
+ assert.equal(rows.length,process.argv[18]==='--shinya'?288:145);
+ for(const row of rows){
+   const selected=row.files.filter(f=>f.source.startsWith('on/')).map(f=>f.source.slice('on/bnt007_config_'.length,-4));
+   if(row.mask&32768)selected.push('veronica');
+   const expect=ids.filter((_,i)=>row.mask&(1<<(16+i)));
+   const outcome=run({repeat:2},undefined,selected);
+   assert.deepEqual(outcome.requests,expect);
+   for(const reg of ['CF02:OnStageSet','KeyQuest:OnQuestStarted'])assert.equal(outcome.registrations.has(reg),!!expect.length);
+   assert.deepEqual(run({},[],selected).requests,[]);
+   assert.deepEqual(run({completed:['CF04']},undefined,selected).requests,expect.filter(x=>x!=='K300'));
+   assert.deepEqual(run({},outcome.done,selected).requests,[]);
+   for(const place of ['Neon','New Atlantis','HopeTown','Red Mile','Store','Space']){
+     const other=selected.filter(x=>!names.includes(x));
+     const play=sel=>run({},['C1800'],sel,[place],[cityQuest,neonQuest,hopeQuest,red,taiyo,'KeyQuest']).requests;
+     assert.deepEqual(play(selected),play(other));
+   }
+ }
+ for(const [event,sender] of [['OnAliasInit',''],['::remote_Actor_OnLocationChange','player'],['::remote_Quest_OnQuestStarted','KeyQuest'],['::remote_Quest_OnStageSet','CF02']]){
+   assert.deepEqual(run({sender},undefined,names,['Key'],['KeyQuest'],event).requests,ids);
+ }
+ for(const opts of [{sender:'CF02',stageEvent:1700},{sender:'CF04'}])
+   assert.deepEqual(run(opts,undefined,names,['Key'],['KeyQuest'],'::remote_Quest_OnStageSet').requests,[]);
+ assert.deepEqual(run({completed:['CF02']},[]).requests,ids);
+ assert.deepEqual(run({},[300,400,500,800,'C1800']).requests,ids);
+ assert.deepEqual(run({},undefined,names,['Key'],[]).requests,[]);
+ for(const missingForm of keyForms.keys())assert.deepEqual(run({missingForm}).requests,missingForm===0x23c6f1?['K500','K400','K800']:[]);
+ for(const id of ids){
+   assert.deepEqual(run({nested:id}).requests,ids);
+   for(const fault of ['failAt','noCommit']){
+     const result=run({[fault]:id,option:()=>1});
+     assert(result.messages.some(m=>m.includes(id.slice(1)+' request failed')));
+     assert.deepEqual(run({},result.done).requests,[id]);
+   }
+ }
+ console.log('PASS Key: '+rows.length+' native selections, isolated legacy behavior, first arrival, CF04, quest identity, missing inputs, nested events, failed and unconfirmed writes, retry.');
+}

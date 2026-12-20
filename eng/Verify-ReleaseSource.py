@@ -42,9 +42,11 @@ def normalize(path):
     return tuple(re.sub(r'[ 	]+(?=;@line\b)', ' ', text).splitlines())
 
 accepted, release_disassembly, rebuilt = map(Path, sys.argv[1:4])
-expected_scripts = int(sys.argv[4]) if len(sys.argv) == 5 else 29
+expected_scripts = int(sys.argv[4]) if len(sys.argv) == 5 else 37
 plugins = ['BuyNotTalk.esm', 'Wen/BuyNotTalk-Wen.esm']
-if expected_scripts == 29:
+if expected_scripts == 37:
+    plugins.append("Shinya/BuyNotTalk-Shinya.esm")
+if expected_scripts in (29, 37):
     plugins.append('Veronica/BuyNotTalk-Veronica.esm')
 for relative in plugins:
     name = Path(relative).name

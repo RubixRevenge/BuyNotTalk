@@ -181,6 +181,59 @@
         </group>
       </optionalFileGroups>
     </installStep>
+  <installStep name="The Key">
+      <optionalFileGroups order="Explicit">
+        <group name="Merchants" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Aludra Tahan — Weapons">
+              <description>Skip the introductory dialogue with Aludra Tahan.</description>
+              <conditionFlags>
+                <flag name="BNT_Aludra">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+          <plugin name="Radley Jaso — Trade Authority">
+              <description>Skip the introductory dialogue with Radley Jaso.</description>
+              <conditionFlags>
+                <flag name="BNT_Radley">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+          <plugin name="Jasmine Durand — Ship Services">
+              <description>Skip the introductory dialogue with Jasmine Durand.</description>
+              <conditionFlags>
+                <flag name="BNT_Jasmine">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+          <plugin name="Samina Mizrah — Medical Services">
+              <description>Skip the introductory dialogue with Samina Mizrah.</description>
+              <conditionFlags>
+                <flag name="BNT_Samina">On</flag>
+              </conditionFlags>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+          <plugin name="Shinya Voss — Account Registration">
+              <description>Skip Shinya's personal introduction after Naeva's tour. Keep registration and later dialogue. Enable BuyNotTalk-Shinya.esm before boarding.</description>
+              <files>
+                <file source="Shinya\BuyNotTalk-Shinya.esm" destination="BuyNotTalk-Shinya.esm" />
+              </files>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
   </installSteps>
   <conditionalFileInstalls>
     <patterns>
@@ -406,6 +459,70 @@
         </dependencies>
         <files>
           <file source="Off\BNT007_Config_Lon.pex" destination="Scripts\BNT007_Config_Lon.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Aludra" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Aludra.pex" destination="Scripts\BNT007_Config_Aludra.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Aludra" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Aludra.pex" destination="Scripts\BNT007_Config_Aludra.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Radley" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Radley.pex" destination="Scripts\BNT007_Config_Radley.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Radley" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Radley.pex" destination="Scripts\BNT007_Config_Radley.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Jasmine" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Jasmine.pex" destination="Scripts\BNT007_Config_Jasmine.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Jasmine" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Jasmine.pex" destination="Scripts\BNT007_Config_Jasmine.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Samina" value="On" />
+        </dependencies>
+        <files>
+          <file source="On\BNT007_Config_Samina.pex" destination="Scripts\BNT007_Config_Samina.pex" />
+        </files>
+      </pattern>
+      <pattern>
+        <dependencies operator="And">
+          <flagDependency flag="BNT_Samina" value="" />
+        </dependencies>
+        <files>
+          <file source="Off\BNT007_Config_Samina.pex" destination="Scripts\BNT007_Config_Samina.pex" />
         </files>
       </pattern>
       </patterns>

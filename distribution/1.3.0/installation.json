@@ -1,0 +1,160 @@
+{
+  "version": "1.3.0",
+  "choices": [
+    "Anya Griffon — Centaurian Arsenal",
+    "Cornelius Townard — Outland",
+    "Warner Connell — Enhance!",
+    "Wen Tseng — UC Distribution",
+    "Matias Durant — Kore Kinetics",
+    "Kolman Lang — Trade Authority",
+    "Boone Morgan — Astral Lounge",
+    "Tevin Anastas — The Emporium",
+    "Frank Renick — Neon Tactical",
+    "James Newill — Newill’s Goods",
+    "Dietrich Sieghart — Sieghart’s Outfitters",
+    "Saburo Okadigbo — Mining League",
+    "Franchesca Moore — Frankie’s Grab & Go",
+    "Veronica Young — Taiyo Astroneering",
+    "Carlos Shenton — Best Defense",
+    "Lon Anderssen — Ship Services",
+    "Aludra Tahan — Weapons",
+    "Radley Jaso — Trade Authority",
+    "Jasmine Durand — Ship Services",
+    "Samina Mizrah — Medical Services",
+    "Shinya Voss — Account Registration"
+  ],
+  "default": {
+    "mode": "defaults",
+    "mask": 2097151,
+    "visited": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "activationInstructions": [
+      {
+        "type": "enableallplugins",
+        "priority": 0
+      }
+    ],
+    "files": [
+      {
+        "destination": "buynottalk.esm",
+        "source": "buynottalk.esm",
+        "sha256": "9565963efa590c9919bfe48020603ee9b96fae9953e100ef186b516c0c13b944"
+      },
+      {
+        "destination": "scripts/bnt001_matiasplayeraliasscript.pex",
+        "source": "scripts/bnt001_matiasplayeraliasscript.pex",
+        "sha256": "d7d884c98dcc03683856a2aa1b1e1d3c927d96434669062b1095004725f9205b"
+      },
+      {
+        "destination": "buynottalk-wen.esm",
+        "source": "wen/buynottalk-wen.esm",
+        "sha256": "9c7a13393210fa3ca007ed9178f6abcb3a62b952e352934f20a5cf500eaeca82"
+      },
+      {
+        "destination": "buynottalk-veronica.esm",
+        "source": "veronica/buynottalk-veronica.esm",
+        "sha256": "8cdc29e9f57ccecdce06513a14ac2b35f653ee103dc4337d351595ae300c8a29"
+      },
+      {
+        "destination": "buynottalk-shinya.esm",
+        "source": "shinya/buynottalk-shinya.esm",
+        "sha256": "deeaef9521cb972882c6465530a519940471ca63bdacd4f883209d2eb706f58a"
+      },
+      {
+        "destination": "scripts/bnt007_config_matias.pex",
+        "source": "on/bnt007_config_matias.pex",
+        "sha256": "6848b808bcfc446758446f1b83bd9cb7db4d1ff3c72abec6d31c70671b8ee611"
+      },
+      {
+        "destination": "scripts/bnt007_config_kolman.pex",
+        "source": "on/bnt007_config_kolman.pex",
+        "sha256": "479237ba37d70613c6a493505e483f088e4c0dafbec874d4232f6caf954206e3"
+      },
+      {
+        "destination": "scripts/bnt007_config_boone.pex",
+        "source": "on/bnt007_config_boone.pex",
+        "sha256": "34d8b45386673d2c3022eadb3e76e1d6d4a40e2f2dccfde6a904b46221cc5c9f"
+      },
+      {
+        "destination": "scripts/bnt007_config_tevin.pex",
+        "source": "on/bnt007_config_tevin.pex",
+        "sha256": "3ea4bf1b9568f33d64cb5b2e9a0db121cc4cec25d8d22311baa7501c70d538ca"
+      },
+      {
+        "destination": "scripts/bnt007_config_frank.pex",
+        "source": "on/bnt007_config_frank.pex",
+        "sha256": "4971cab9d27738faeb8fff184ff04a5dcc3b2bc78e233470669d4246f5927825"
+      },
+      {
+        "destination": "scripts/bnt007_config_anya.pex",
+        "source": "on/bnt007_config_anya.pex",
+        "sha256": "ded04de674a3a6f7acc3a91331fb145dc71815dc96b51ad5d08c8d97d323d3e8"
+      },
+      {
+        "destination": "scripts/bnt007_config_cornelius.pex",
+        "source": "on/bnt007_config_cornelius.pex",
+        "sha256": "6f549eabf26bf9609b972882e46583ddbc55dd5e4d61dc43c7275765d173bf5c"
+      },
+      {
+        "destination": "scripts/bnt007_config_warner.pex",
+        "source": "on/bnt007_config_warner.pex",
+        "sha256": "c8e8b33834c86183ae21cf5d932f28f6bc0fa4b8a130105656936f2f0bee8674"
+      },
+      {
+        "destination": "scripts/bnt007_config_carlos.pex",
+        "source": "on/bnt007_config_carlos.pex",
+        "sha256": "a20e875de99057621751316a713be50bb4d07520727d73b011236a0275a9a891"
+      },
+      {
+        "destination": "scripts/bnt007_config_newill.pex",
+        "source": "on/bnt007_config_newill.pex",
+        "sha256": "7fdd5434cc9a9a8ae56af3729e81f3b75faffa1674acd9a4cc47aec804d2555f"
+      },
+      {
+        "destination": "scripts/bnt007_config_sieghart.pex",
+        "source": "on/bnt007_config_sieghart.pex",
+        "sha256": "b200c067a339550a930ca8091a26be3d298e8390f5ec228b4c30d33396306821"
+      },
+      {
+        "destination": "scripts/bnt007_config_saburo.pex",
+        "source": "on/bnt007_config_saburo.pex",
+        "sha256": "0c54d7722c756dcaa06e4a9bce11c5b242ea3b9f01ead39b3013817a85b3d2e2"
+      },
+      {
+        "destination": "scripts/bnt007_config_moore.pex",
+        "source": "on/bnt007_config_moore.pex",
+        "sha256": "74a685356ca18e745970ac3e28e10af6032c2fc0b688392690c57cabd92da5df"
+      },
+      {
+        "destination": "scripts/bnt007_config_lon.pex",
+        "source": "on/bnt007_config_lon.pex",
+        "sha256": "59bef931dbc39adde1a87c368c7baf809ea74fb0c154965337b89116bccc127e"
+      },
+      {
+        "destination": "scripts/bnt007_config_aludra.pex",
+        "source": "on/bnt007_config_aludra.pex",
+        "sha256": "b8c37bd0abe07d1ab5022c9da457a777ff0bfd988cef6881e2702d94650484dc"
+      },
+      {
+        "destination": "scripts/bnt007_config_radley.pex",
+        "source": "on/bnt007_config_radley.pex",
+        "sha256": "247eead5ef9f35ff8bcbf928a0ba96955fe83af4535b462473c2f99305172cb9"
+      },
+      {
+        "destination": "scripts/bnt007_config_jasmine.pex",
+        "source": "on/bnt007_config_jasmine.pex",
+        "sha256": "99c8de4bf8d474f9ca98ed170228a69999d35e2bbf6f9c2f8daa15584fb9cfe7"
+      },
+      {
+        "destination": "scripts/bnt007_config_samina.pex",
+        "source": "on/bnt007_config_samina.pex",
+        "sha256": "7574171b98e421099a28d532f99e86c9adf847a667ce86be28a8d783eb43185f"
+      }
+    ]
+  }
+}

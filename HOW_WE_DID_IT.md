@@ -1,5 +1,13 @@
 # How we built BuyNotTalk
 
+## v1.3.0 · Why we tested the first line
+
+Shinya has to speak for the quest to continue. In the first test the game reached the automatic handoff but could not start his scene. Pressing Activate also did nothing. A test that only checked whether the introduction disappeared would have missed the failure.
+
+A scene in Bethesda's SFBGS050.esm provided a useful comparison. It included a partial parent quest containing only its editor ID. We used that structure for CF02 and kept the Shinya scene bytes identical between tests. The next run from the same checkpoint began registration automatically and continued through mission board access to Delgado. This result supports the change on the tested setup. The release does not replace CF02's scripts, aliases or stages.
+
+The [Shinya build recipe](eng/Build-Shinya.py) reads the installed game master, changes the opening action to a phase 7 link and checks the finished plugin against its release hash.
+
 ## v1.2.0 addendum
 
 Veronica had two separate delays. A trigger started a customer scene after eight seconds, and a second introduction controlled access to ship services. Advancing the introduction alone could still leave a delayed interruption. Her optional plugin changes the trigger's StageToSet from 100 to -1. The coordinator handles Taiyo stages 150 and 200. Leaving Veronica unchecked omits that plugin.
